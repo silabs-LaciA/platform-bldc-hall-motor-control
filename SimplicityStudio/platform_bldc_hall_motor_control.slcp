@@ -1,0 +1,149 @@
+# Silicon Labs Project Configuration Tools: slcp, v0, Component selection file.
+project_name: platform_bldc_hall_motor_control
+label: platform_bldc_hall_motor_control
+description: |
+  This example project implements a three phase brushless DC (BLDC) motor control solution based on a six-step (trapezoidal) commutation scheme using hall sensors.
+category: Example|Platform
+quality: experimental
+filter:
+- name: Device Type
+  value: [SoC]
+- name: MCU
+  value: [32-bit MCU]
+- name: Project Difficulty
+  value: [Advanced]
+package: Platform
+
+readme:
+- path: ../README.md
+
+source:
+  - path: ../src/app.c
+  - path: ../src/cli.c
+  - path: ../src/gpio.c
+  - path: ../src/hall.c
+  - path: ../src/iadc.c
+  - path: ../src/pid.c
+  - path: ../src/prs.c
+  - path: ../src/pwm.c
+  - path: ../src/speed.c
+  - path: ../src/timers.c
+
+include:
+  - path: ../inc
+    file_list:
+      - path: app.h
+      - path: cli.h
+      - path: gpio.h
+      - path: hall.h
+      - path: iadc.h
+      - path: motor_config.h
+      - path: pid.h
+      - path: prs.h
+      - path: pwm.h
+      - path: speed.h
+      - path: timers.h
+      - path: MG24-QFN48-brd4186c-brd4187c/motor_pin_config.h
+        condition: [brd4186c]
+      - path: MG24-QFN48-brd4186c-brd4187c/motor_pin_config.h
+        condition: [brd4187c]
+      - path: MG26-BGA136-brd4118a/motor_pin_config.h
+        condition: [brd4118a]
+      - path: MG26-QFN68-brd4120a/motor_pin_config.h
+        condition: [brd4120a]
+
+component:
+- instance: [CLI_VCOM]
+  id: cli
+- {id: clock_manager}
+- {id: device_init}
+- {id: emlib_iadc}
+- instance: [exp]
+  id: iostream_usart
+- {id: iostream_rtt}
+- {id: segger_rtt}
+- {id: segger_rtt_printf}
+- {id: sl_main}
+- {id: sleeptimer}
+
+configuration:
+  - name: SL_IOSTREAM_USART_EXP_TX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4186c]
+  - name: SL_IOSTREAM_USART_EXP_TX_PIN
+    value: 1
+    condition: [brd4186c]
+  - name: SL_IOSTREAM_USART_EXP_RX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4186c]
+  - name: SL_IOSTREAM_USART_EXP_RX_PIN
+    value: 6
+    condition: [brd4186c]
+
+  - name: SL_IOSTREAM_USART_EXP_TX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4187c]
+  - name: SL_IOSTREAM_USART_EXP_TX_PIN
+    value: 1
+    condition: [brd4187c]
+  - name: SL_IOSTREAM_USART_EXP_RX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4187c]
+  - name: SL_IOSTREAM_USART_EXP_RX_PIN
+    value: 6
+    condition: [brd4187c]
+
+  - name: SL_IOSTREAM_USART_EXP_TX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4118a]
+  - name: SL_IOSTREAM_USART_EXP_TX_PIN
+    value: 2
+    condition: [brd4118a]
+  - name: SL_IOSTREAM_USART_EXP_RX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4118a]
+  - name: SL_IOSTREAM_USART_EXP_RX_PIN
+    value: 6
+    condition: [brd4118a]
+
+  - name: SL_IOSTREAM_USART_EXP_TX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4120a]
+  - name: SL_IOSTREAM_USART_EXP_TX_PIN
+    value: 2
+    condition: [brd4120a]
+  - name: SL_IOSTREAM_USART_EXP_RX_PORT
+    value: SL_GPIO_PORT_C
+    condition: [brd4120a]
+  - name: SL_IOSTREAM_USART_EXP_RX_PIN
+    value: 6
+    condition: [brd4120a]
+
+define:
+- name: DEBUG_EFM
+
+other_file:
+  - path: ../img/bldc_speed_control.png
+    directory: "img"
+  - path: ../img/bldc_pot_control.png
+    directory: "img"
+  - path: ../img/board.jpg
+    directory: "img"
+  - path: ../img/user_header.png
+    directory: "img"
+  - path: ../img/cpwm.png
+    directory: "img"
+  - path: ../img/hall.png
+    directory: "img"
+  - path: ../img/pwm.png
+    directory: "img"
+  - path: ../img/voltages.png
+    directory: "img"
+  - path: ../img/voltages_3000rpm.png
+    directory: "img"
+
+
+ui_hints:
+  highlight:
+    - path: README.md
+      focus: true
